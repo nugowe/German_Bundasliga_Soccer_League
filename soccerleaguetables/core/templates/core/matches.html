@@ -1,0 +1,30 @@
+<div class="card rounded-2xl border border-primary/10 bg-base-100 shadow-xl">
+  <div class="card-body p-0 sm:p-2">
+    <div class="px-5 py-5">
+      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-primary">Bundesliga</p>
+      <h2 class="text-2xl font-extrabold tracking-tight text-primary">Matches</h2>
+    </div>
+    {% if matches %}
+      <div class="overflow-x-auto">
+        <table class="table table-zebra w-full">
+          <thead class="bg-base-200/60 text-xs uppercase tracking-wider text-base-content/70">
+            <tr><th>Date</th><th>Home</th><th>Score</th><th>Away</th><th>Status</th></tr>
+          </thead>
+          <tbody>
+            {% for match in matches %}
+              <tr class="hover:bg-primary/10">
+                <td class="whitespace-nowrap">{{ match.utc_date|date:"M j, Y H:i" }}</td>
+                <td class="font-semibold">{{ match.home_team.name }}</td>
+                <td class="text-center font-bold">{% if match.home_score != None %}{{ match.home_score }} - {{ match.away_score }}{% else %}-{% endif %}</td>
+                <td class="font-semibold">{{ match.away_team.name }}</td>
+                <td><span class="badge badge-ghost">{{ match.status|title }}</span></td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <div class="px-5 pb-5"><div class="alert alert-info">No matches have been imported yet.</div></div>
+    {% endif %}
+  </div>
+</div>

@@ -1,0 +1,175 @@
+{% load static %}
+<!DOCTYPE html>
+<html data-theme="caramellatte">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@5/daisyui.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@5/themes.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/htmx.org@2.0.4"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <style>
+    body {
+      font-family: "Inter", sans-serif;
+    }
+
+    .team-carousel {
+      width: min(100% - 2rem, 72rem);
+      margin: 3rem auto 0;
+      overflow: hidden;
+      mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+    }
+
+    .team-track {
+      display: flex;
+      width: max-content;
+      animation: scroll-teams 45s linear infinite;
+    }
+
+    .team-carousel:hover .team-track {
+      animation-play-state: paused;
+    }
+
+    .team-item {
+      display: flex;
+      flex: 0 0 9rem;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 1rem;
+      color: oklch(var(--bc));
+      text-align: center;
+    }
+
+    .team-item img {
+      height: 4.5rem;
+      width: 4.5rem;
+      object-fit: contain;
+    }
+
+    @keyframes scroll-teams {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .team-track {
+        animation: none;
+      }
+    }
+  </style>
+
+  <title>German Soccer League</title>
+</head>
+<body>
+  <nav class="navbar bg-base-100 px-4 shadow-md sm:px-8" aria-label="Main navigation">
+    <div class="navbar-start">
+      <a href="#" class="flex items-center gap-3 text-xl font-extrabold tracking-tight" aria-label="Bundesliga home">
+        <img src="{% static 'core/img/bundasligalogo.svg' %}" class="h-11 w-11 shrink-0 object-contain" alt="Bundesliga logo">
+        <span>Bundesliga</span>
+      </a>
+    </div>
+
+    <div class="navbar-end gap-2">
+      <div class="hidden items-center gap-1 sm:flex">
+        <a href="/standings/" class="btn btn-ghost btn-sm" hx-boost="true">Standings</a>
+        <a href="/matches/" class="btn btn-ghost btn-sm"
+           hx-get="/matches/" hx-target="#content-panel" hx-swap="innerHTML">Matches</a>
+        <a href="/teams/" class="btn btn-ghost btn-sm"
+           hx-get="/teams/" hx-target="#content-panel" hx-swap="innerHTML">Teams</a>
+      </div>
+      <button class="btn btn-primary btn-sm">Season 2025/26</button>
+    </div>
+  </nav>
+  <br>
+  <br>
+  <h1 class="text-primary text-center text-4xl font-extrabold tracking-tight sm:text-5xl">
+    Welcome to the Bundesliga!!
+  </h1>
+  <div class="mt-6 flex justify-center">
+    <div id="season-countdown" class="card mx-auto w-fit border border-primary/20 bg-base-100 shadow-lg"
+         hx-get="/season-countdown/" hx-trigger="load, every 1s" hx-swap="outerHTML">
+      <div class="card-body items-center gap-4 px-6 py-5 text-center sm:px-8">
+        <span class="text-sm font-extrabold uppercase tracking-[0.18em] text-primary">Time left in the current season</span>
+        <span class="text-4xl font-black text-base-content">Loading countdown...</span>
+      </div>
+    </div>
+  </div>
+  <section id="content-panel" class="mx-auto mt-10 w-full max-w-6xl px-4" aria-live="polite">
+    <div id="standings-loading" class="htmx-indicator text-center text-base-content/60">
+      Loading standings...
+    </div>
+  </section>
+  <div class="flex justify-center">
+  <div class="aura">
+  <div class="card bg-base-100">
+    
+    <div class="card-body flex flex-row flex-nowrap items-center gap-4">
+      <figure class="flex flex-col items-center gap-2">
+        <img src="{% static 'core/img/fc-koeln.svg' %}"
+            class="h-20 w-20 object-contain"
+            alt="1. FC Köln logo">
+        <figcaption class="text-center font-semibold">1. FC Köln</figcaption>
+        <span class="text-base-content/60 text-xs font-medium uppercase tracking-wider">Promoted</span>
+      </figure>
+
+      <figure class="flex flex-col items-center gap-2">
+        <img src="{% static 'core/img/hamburger-sv.svg' %}"
+            class="h-20 w-20 object-contain"
+            alt="Hamburger SV logo">
+        <figcaption class="text-center font-semibold">Hamburger SV</figcaption>
+        <span class="text-base-content/60 text-xs font-medium uppercase tracking-wider">Promoted</span>
+      </figure>
+</div>
+  </div>
+</div>
+</div>   
+
+  <section class="team-carousel" aria-label="All Bundesliga teams">
+    <div class="team-track">
+      <div class="team-item"><img src="{% static 'core/img/1-fc-union-berlin.svg' %}" alt="1. FC Union Berlin logo"><span>Union Berlin</span></div>
+      <div class="team-item"><img src="{% static 'core/img/1-fsv-mainz-05.svg' %}" alt="1. FSV Mainz 05 logo"><span>Mainz 05</span></div>
+      <div class="team-item"><img src="{% static 'core/img/bayer-04-leverkusen.svg' %}" alt="Bayer 04 Leverkusen logo"><span>Leverkusen</span></div>
+      <div class="team-item"><img src="{% static 'core/img/borussia-dortmund.svg' %}" alt="Borussia Dortmund logo"><span>Dortmund</span></div>
+      <div class="team-item"><img src="{% static 'core/img/borussia-monchengladbach.svg' %}" alt="Borussia Mönchengladbach logo"><span>Mönchengladbach</span></div>
+      <div class="team-item"><img src="{% static 'core/img/eintracht-frankfurt.svg' %}" alt="Eintracht Frankfurt logo"><span>Frankfurt</span></div>
+      <div class="team-item"><img src="{% static 'core/img/fc-augsburg.svg' %}" alt="FC Augsburg logo"><span>Augsburg</span></div>
+      <div class="team-item"><img src="{% static 'core/img/fc-bayern-munich.svg' %}" alt="FC Bayern Munich logo"><span>Bayern</span></div>
+      <div class="team-item"><img src="{% static 'core/img/fc-koeln.svg' %}" alt="1. FC Köln logo"><span>1. FC Köln</span></div>
+      <div class="team-item"><img src="{% static 'core/img/fc-schalke-04.svg' %}" alt="FC Schalke 04 logo"><span>Schalke 04</span></div>
+      <div class="team-item"><img src="{% static 'core/img/hamburger-sv.svg' %}" alt="Hamburger SV logo"><span>Hamburg</span></div>
+      <div class="team-item"><img src="{% static 'core/img/rb-leipzig.svg' %}" alt="RB Leipzig logo"><span>RB Leipzig</span></div>
+      <div class="team-item"><img src="{% static 'core/img/sc-freiburg.svg' %}" alt="SC Freiburg logo"><span>Freiburg</span></div>
+      <div class="team-item"><img src="{% static 'core/img/sc-paderborn-07.svg' %}" alt="SC Paderborn 07 logo"><span>Paderborn</span></div>
+      <div class="team-item"><img src="{% static 'core/img/sv-07-elversberg.svg' %}" alt="SV 07 Elversberg logo"><span>Elversberg</span></div>
+      <div class="team-item"><img src="{% static 'core/img/sv-werder-bremen.svg' %}" alt="SV Werder Bremen logo"><span>Werder Bremen</span></div>
+      <div class="team-item"><img src="{% static 'core/img/tsg-1899-hoffenheim.svg' %}" alt="TSG 1899 Hoffenheim logo"><span>Hoffenheim</span></div>
+      <div class="team-item"><img src="{% static 'core/img/vfb-stuttgart.svg' %}" alt="VfB Stuttgart logo"><span>Stuttgart</span></div>
+
+      <div class="team-item" aria-hidden="true"><img src="{% static 'core/img/1-fc-union-berlin.svg' %}" alt=""><span>Union Berlin</span></div>
+      <div class="team-item" aria-hidden="true"><img src="{% static 'core/img/1-fsv-mainz-05.svg' %}" alt=""><span>Mainz 05</span></div>
+      <div class="team-item" aria-hidden="true"><img src="{% static 'core/img/bayer-04-leverkusen.svg' %}" alt=""><span>Leverkusen</span></div>
+      <div class="team-item" aria-hidden="true"><img src="{% static 'core/img/borussia-dortmund.svg' %}" alt=""><span>Dortmund</span></div>
+      <div class="team-item" aria-hidden="true"><img src="{% static 'core/img/borussia-monchengladbach.svg' %}" alt=""><span>Mönchengladbach</span></div>
+      <div class="team-item" aria-hidden="true"><img src="{% static 'core/img/eintracht-frankfurt.svg' %}" alt=""><span>Frankfurt</span></div>
+      <div class="team-item" aria-hidden="true"><img src="{% static 'core/img/fc-augsburg.svg' %}" alt=""><span>Augsburg</span></div>
+      <div class="team-item" aria-hidden="true"><img src="{% static 'core/img/fc-bayern-munich.svg' %}" alt=""><span>Bayern</span></div>
+      <div class="team-item" aria-hidden="true"><img src="{% static 'core/img/fc-koeln.svg' %}" alt=""><span>1. FC Köln</span></div>
+      <div class="team-item" aria-hidden="true"><img src="{% static 'core/img/fc-schalke-04.svg' %}" alt=""><span>Schalke 04</span></div>
+      <div class="team-item" aria-hidden="true"><img src="{% static 'core/img/hamburger-sv.svg' %}" alt=""><span>Hamburg</span></div>
+      <div class="team-item" aria-hidden="true"><img src="{% static 'core/img/rb-leipzig.svg' %}" alt=""><span>RB Leipzig</span></div>
+      <div class="team-item" aria-hidden="true"><img src="{% static 'core/img/sc-freiburg.svg' %}" alt=""><span>Freiburg</span></div>
+      <div class="team-item" aria-hidden="true"><img src="{% static 'core/img/sc-paderborn-07.svg' %}" alt=""><span>Paderborn</span></div>
+      <div class="team-item" aria-hidden="true"><img src="{% static 'core/img/sv-07-elversberg.svg' %}" alt=""><span>Elversberg</span></div>
+      <div class="team-item" aria-hidden="true"><img src="{% static 'core/img/sv-werder-bremen.svg' %}" alt=""><span>Werder Bremen</span></div>
+      <div class="team-item" aria-hidden="true"><img src="{% static 'core/img/tsg-1899-hoffenheim.svg' %}" alt=""><span>Hoffenheim</span></div>
+      <div class="team-item" aria-hidden="true"><img src="{% static 'core/img/vfb-stuttgart.svg' %}" alt=""><span>Stuttgart</span></div>
+    </div>
+  </section>
+</body>
+</html>

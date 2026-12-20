@@ -1,0 +1,10 @@
+.git
+.venv
+venv
+__pycache__
+*.py[cod]
+*.sqlite3-journal
+soccerleaguetables/staticfiles
+reel_build
+*.mp4
+*.png

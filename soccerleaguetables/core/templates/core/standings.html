@@ -1,0 +1,58 @@
+<div data-theme="caramellatte" class="card rounded-2xl border border-primary/10 bg-base-100 shadow-xl font-[Inter]">
+  <div class="card-body p-0 sm:p-2">
+    <div class="flex items-center justify-between border-b border-base-300 px-5 py-5">
+      <div>
+        <p class="mb-1 text-xs font-semibold uppercase tracking-[0.2em] text-primary">Season 2025/26</p>
+        <h2 class="text-2xl font-extrabold tracking-tight text-primary sm:text-3xl">Bundesliga Standings</h2>
+        <p class="mt-1 text-sm text-base-content/60">Current league table</p>
+      </div>
+      <span class="badge badge-primary rounded-full px-4 font-bold">BL1</span>
+    </div>
+
+    {% if standings %}
+      <div class="overflow-x-auto rounded-b-2xl">
+        <table class="table table-zebra w-full">
+          <thead class="bg-base-200/60 text-xs uppercase tracking-wider text-base-content/70">
+            <tr>
+              <th>Pos</th>
+              <th>Club</th>
+              <th class="text-center">P</th>
+              <th class="text-center">W</th>
+              <th class="text-center">D</th>
+              <th class="text-center">L</th>
+              <th class="text-center">GD</th>
+              <th class="text-center">Pts</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for team in standings %}
+              <tr class="transition-colors hover:bg-primary/10">
+                <th class="text-primary">{{ team.position }}</th>
+                <td>
+                  <div class="flex items-center gap-3">
+                    {% if team.team_crest %}
+                      <img src="{{ team.team_crest }}" alt="{{ team.team_name }} crest" class="h-8 w-8 object-contain">
+                    {% endif %}
+                    <span class="font-semibold tracking-tight">{{ team.team_name }}</span>
+                  </div>
+                </td>
+                <td class="text-center">{{ team.played_games }}</td>
+                <td class="text-center">{{ team.won }}</td>
+                <td class="text-center">{{ team.drawn }}</td>
+                <td class="text-center">{{ team.lost }}</td>
+                <td class="text-center">{{ team.goals_difference }}</td>
+                <td class="text-center font-bold">{{ team.points }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <div class="px-5 pb-5">
+        <div class="alert m-4 border border-info/20 bg-info/10 text-info">
+          No standings have been imported yet. Run the league-table command first.
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</div>
