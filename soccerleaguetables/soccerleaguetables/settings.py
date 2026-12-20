@@ -135,7 +135,7 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 
 
-EPL_X_AUTH_KEY = "bd82182f5e8f48419465a6fa217979cd"
+EPL_X_AUTH_KEY = ""
 
 
 
